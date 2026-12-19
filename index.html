@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#ffffff" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <title>TIU Virtual</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Barra superior -->
+    <header class="top-bar">
+      <button id="btn-config" class="back-btn" aria-label="Volver o configurar" title="Configurar datos">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="15 18 9 12 15 6"></polyline>
+        </svg>
+      </button>
+      <h1 class="top-title">TIU VIRTUAL</h1>
+    </header>
+
+    <!-- Escenario principal -->
+    <main class="tiu-stage">
+      <!-- Nubes animadas de fondo -->
+      <div class="clouds-layer" aria-hidden="true">
+        <svg class="cloud cloud-1" viewBox="0 0 120 55">
+          <path d="M10 48 H110 C115 48 118 44 116 39 C114 34 109 32 104 33 C103 20 91 10 77 10 C67 10 58 15 53 23 C49 20 44 19 39 20 C30 21 24 28 24 36 C16 35 8 40 10 48 Z" />
+        </svg>
+        <svg class="cloud cloud-2" viewBox="0 0 120 55">
+          <path d="M10 48 H110 C115 48 118 44 116 39 C114 34 109 32 104 33 C103 20 91 10 77 10 C67 10 58 15 53 23 C49 20 44 19 39 20 C30 21 24 28 24 36 C16 35 8 40 10 48 Z" />
+        </svg>
+        <svg class="cloud cloud-3" viewBox="0 0 120 55">
+          <path d="M10 48 H110 C115 48 118 44 116 39 C114 34 109 32 104 33 C103 20 91 10 77 10 C67 10 58 15 53 23 C49 20 44 19 39 20 C30 21 24 28 24 36 C16 35 8 40 10 48 Z" />
+        </svg>
+        <svg class="cloud cloud-4" viewBox="0 0 120 55">
+          <path d="M10 48 H110 C115 48 118 44 116 39 C114 34 109 32 104 33 C103 20 91 10 77 10 C67 10 58 15 53 23 C49 20 44 19 39 20 C30 21 24 28 24 36 C16 35 8 40 10 48 Z" />
+        </svg>
+        <svg class="cloud cloud-5" viewBox="0 0 120 55">
+          <path d="M10 48 H110 C115 48 118 44 116 39 C114 34 109 32 104 33 C103 20 91 10 77 10 C67 10 58 15 53 23 C49 20 44 19 39 20 C30 21 24 28 24 36 C16 35 8 40 10 48 Z" />
+        </svg>
+        <svg class="cloud cloud-6" viewBox="0 0 120 55">
+          <path d="M10 48 H110 C115 48 118 44 116 39 C114 34 109 32 104 33 C103 20 91 10 77 10 C67 10 58 15 53 23 C49 20 44 19 39 20 C30 21 24 28 24 36 C16 35 8 40 10 48 Z" />
+        </svg>
+      </div>
+
+      <!-- Reloj y fecha en tiempo real -->
+      <section class="clock-section">
+        <div class="clock-badge">
+          <span id="clock-time">00:00:00</span>
+        </div>
+        <p id="clock-date" class="clock-date">Viernes, 18 Dic 2026</p>
+      </section>
+
+      <!-- Foto en óvalo -->
+      <section class="photo-section">
+        <div class="photo-frame">
+          <img id="student-photo" src="foto.jpg" alt="Foto del estudiante" />
+        </div>
+      </section>
+
+      <!-- Tarjeta de identificación -->
+      <section class="id-card">
+        <h2 class="student-name">
+          <span id="display-name-line1">KEVIN ADRIAN A***</span>
+          <span id="display-name-line2">R***</span>
+        </h2>
+
+        <div class="field-group">
+          <span class="field-label">Código de alumno:</span>
+          <strong id="display-code" class="field-value">202512908</strong>
+        </div>
+
+        <div class="field-group">
+          <span class="field-label">ID Banner:</span>
+          <strong id="display-banner" class="field-value">N04713978</strong>
+        </div>
+
+        <p id="display-career" class="career-text">ING. SISTEMAS DE INFORMACIÓN</p>
+
+        <div class="campus-row">
+          <svg class="pin-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+            <line x1="12" y1="12" x2="12" y2="22" stroke="#52525b" stroke-width="2" stroke-linecap="round" />
+            <circle cx="12" cy="8.5" r="5" fill="#c62026" />
+            <circle cx="10.5" cy="7" r="1.4" fill="#ff9b9e" opacity="0.7" />
+          </svg>
+          <span id="display-campus" class="campus-text">Campus San Isidro</span>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Modal de configuración rápida -->
+  <div id="config-modal" class="modal-backdrop" hidden>
+    <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-header">
+        <h3 id="modal-title">Configurar datos</h3>
+        <button id="btn-close-modal" class="close-btn" aria-label="Cerrar">&times;</button>
+      </div>
+
+      <form id="config-form" class="config-form">
+        <label>
+          Nombre (Línea 1)
+          <input type="text" id="input-name1" required />
+        </label>
+
+        <label>
+          Apellido (Línea 2)
+          <input type="text" id="input-name2" />
+        </label>
+
+        <label>
+          Código de alumno
+          <input type="text" id="input-code" required />
+        </label>
+
+        <label>
+          ID Banner
+          <input type="text" id="input-banner" required />
+        </label>
+
+        <label>
+          Carrera
+          <input type="text" id="input-career" required />
+        </label>
+
+        <label>
+          Campus
+          <input type="text" id="input-campus" required />
+        </label>
+
+        <label>
+          Cambiar foto (desde tu galería)
+          <input type="file" id="input-photo" accept="image/*" />
+        </label>
+
+        <div class="modal-actions">
+          <button type="button" id="btn-reset" class="btn-secondary">Restablecer</button>
+          <button type="submit" class="btn-primary">Guardar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,424 @@
+:root {
+  --bg-top: #fafbff;
+  --bg-bottom: #f1f3fc;
+  --red-brand: #c62026;
+  --lavender-badge: #dcdbfa;
+  --cloud-color: #c8cef6;
+  --text-dark: #18181b;
+  --text-slate: #3f4654;
+  --text-muted: #525968;
+  --card-bg: #ffffff;
+  --border-soft: #e6e8f0;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100dvh;
+  overflow: hidden;
+  background-color: #e5e7eb;
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  color: var(--text-dark);
+}
+
+/* Contenedor optimizado para celular (en PC se centra como móvil) */
+.app-shell {
+  width: 100%;
+  max-width: 430px;
+  height: 100dvh;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Header */
+.top-bar {
+  height: 58px;
+  flex-shrink: 0;
+  background: #ffffff;
+  border-bottom: 1px solid var(--border-soft);
+  display: flex;
+  align-items: center;
+  padding: 0 16px;
+  gap: 18px;
+  z-index: 10;
+}
+
+.back-btn {
+  width: 36px;
+  height: 36px;
+  border: none;
+  background: transparent;
+  color: var(--red-brand);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  border-radius: 50%;
+}
+
+.back-btn:active {
+  background: rgba(198, 32, 38, 0.08);
+}
+
+.top-title {
+  font-family: "Oswald", sans-serif;
+  font-size: 1.3rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  color: #111111;
+}
+
+/* Escenario principal sin scroll innecesario */
+.tiu-stage {
+  flex: 1;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 18px 26px;
+  overflow: hidden;
+}
+
+/* Capa de nubes animadas */
+.clouds-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.cloud {
+  position: absolute;
+  fill: var(--cloud-color);
+  opacity: 0.85;
+  will-change: transform;
+}
+
+.cloud-1 {
+  width: 78px;
+  top: 44%;
+  left: -80px;
+  animation: drift 26s linear infinite;
+}
+
+.cloud-2 {
+  width: 56px;
+  top: 49%;
+  left: -60px;
+  opacity: 0.7;
+  animation: drift 21s linear infinite;
+  animation-delay: -7s;
+}
+
+.cloud-3 {
+  width: 96px;
+  top: 52%;
+  left: -100px;
+  animation: drift 32s linear infinite;
+  animation-delay: -15s;
+}
+
+.cloud-4 {
+  width: 48px;
+  top: 57%;
+  left: -50px;
+  opacity: 0.65;
+  animation: drift 19s linear infinite;
+  animation-delay: -11s;
+}
+
+.cloud-5 {
+  width: 84px;
+  top: 47%;
+  left: -90px;
+  opacity: 0.75;
+  animation: drift 28s linear infinite;
+  animation-delay: -22s;
+}
+
+.cloud-6 {
+  width: 64px;
+  top: 54%;
+  left: -70px;
+  opacity: 0.8;
+  animation: drift 24s linear infinite;
+  animation-delay: -3s;
+}
+
+@keyframes drift {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(calc(430px + 140px));
+  }
+}
+
+/* Reloj y fecha */
+.clock-section {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.clock-badge {
+  background: var(--lavender-badge);
+  border-radius: 10px;
+  padding: 12px 30px;
+  min-width: 215px;
+  text-align: center;
+}
+
+#clock-time {
+  font-size: 2.3rem;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  font-variant-numeric: tabular-nums;
+  color: #111111;
+  line-height: 1.1;
+}
+
+.clock-date {
+  font-size: 1.05rem;
+  font-weight: 400;
+  color: var(--text-muted);
+}
+
+/* Foto ovalada */
+.photo-section {
+  position: relative;
+  z-index: 2;
+  margin: 6px 0;
+}
+
+.photo-frame {
+  width: 158px;
+  height: 196px;
+  border-radius: 50% / 48%;
+  overflow: hidden;
+  background: #ffffff;
+  box-shadow: 0 4px 16px rgba(99, 102, 141, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#student-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+}
+
+/* Tarjeta inferior de datos */
+.id-card {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  background: var(--card-bg);
+  border-radius: 16px;
+  padding: 24px 18px 26px;
+  text-align: center;
+  box-shadow: 0 6px 24px rgba(100, 110, 160, 0.08);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.student-name {
+  font-family: "Oswald", sans-serif;
+  font-size: 2.05rem;
+  font-weight: 600;
+  line-height: 1.15;
+  color: var(--red-brand);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+
+.student-name span {
+  display: block;
+}
+
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.field-label {
+  font-size: 0.96rem;
+  font-weight: 400;
+  color: var(--text-muted);
+}
+
+.field-value {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--text-slate);
+  letter-spacing: 0.01em;
+}
+
+.career-text {
+  margin-top: 4px;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text-slate);
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+}
+
+.campus-row {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  color: var(--text-muted);
+  font-size: 1rem;
+}
+
+.pin-icon {
+  flex-shrink: 0;
+}
+
+/* Ajustes para pantallas pequeñas en altura */
+@media (max-height: 700px) {
+  .tiu-stage {
+    padding: 12px 16px 16px;
+  }
+  .clock-badge {
+    padding: 8px 24px;
+  }
+  #clock-time {
+    font-size: 1.95rem;
+  }
+  .photo-frame {
+    width: 132px;
+    height: 164px;
+  }
+  .id-card {
+    padding: 18px 16px 20px;
+    gap: 8px;
+  }
+  .student-name {
+    font-size: 1.75rem;
+  }
+}
+
+/* Modal de configuración */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 50;
+}
+
+.modal-backdrop[hidden] {
+  display: none;
+}
+
+.modal-panel {
+  width: 100%;
+  max-width: 380px;
+  max-height: 90dvh;
+  overflow-y: auto;
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+}
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.modal-header h3 {
+  font-size: 1.1rem;
+  color: var(--text-dark);
+}
+
+.close-btn {
+  border: none;
+  background: transparent;
+  font-size: 1.6rem;
+  line-height: 1;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.config-form {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.config-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-slate);
+}
+
+.config-form input[type="text"],
+.config-form input[type="file"] {
+  padding: 9px 10px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 0.92rem;
+  font-family: inherit;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.btn-primary,
+.btn-secondary {
+  border-radius: 8px;
+  padding: 9px 16px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-primary {
+  background: var(--red-brand);
+  color: #ffffff;
+  border: none;
+}
+
+.btn-secondary {
+  background: #f1f5f9;
+  color: var(--text-slate);
+  border: 1px solid #cbd5e1;
+}
