@@ -368,13 +368,108 @@ body {
   overflow: hidden;
 }
 
-/* Nubes animadas de derecha a izquierda */
+/* Nubes animadas de derecha a izquierda (más pequeñas y ágiles) */
 .clouds-layer {
   position: absolute;
   inset: 0;
   pointer-events: none;
   overflow: hidden;
   z-index: 1;
+}
+
+.cloud {
+  position: absolute;
+  fill: var(--cloud-color);
+  opacity: 0.85;
+  left: 100%;
+  will-change: transform;
+}
+
+.cloud-1 {
+  width: 68px;
+  top: 52%;
+  animation: drift-left 15s linear infinite;
+  animation-delay: -11s;
+}
+
+.cloud-2 {
+  width: 38px;
+  top: 48%;
+  opacity: 0.78;
+  animation: drift-left 12s linear infinite;
+  animation-delay: -6s;
+}
+
+.cloud-3 {
+  width: 56px;
+  top: 45%;
+  animation: drift-left 16s linear infinite;
+  animation-delay: -14s;
+}
+
+.cloud-4 {
+  width: 26px;
+  top: 56%;
+  opacity: 0.72;
+  animation: drift-left 10.5s linear infinite;
+  animation-delay: -4s;
+}
+
+.cloud-5 {
+  width: 44px;
+  top: 50%;
+  opacity: 0.8;
+  animation: drift-left 13.5s linear infinite;
+  animation-delay: -2s;
+}
+
+.cloud-6 {
+  width: 32px;
+  top: 58%;
+  opacity: 0.7;
+  animation: drift-left 11.5s linear infinite;
+  animation-delay: -9s;
+}
+
+.cloud-7 {
+  width: 62px;
+  top: 47%;
+  opacity: 0.82;
+  animation: drift-left 17s linear infinite;
+  animation-delay: -1s;
+}
+
+.cloud-8 {
+  width: 36px;
+  top: 54%;
+  opacity: 0.75;
+  animation: drift-left 12.5s linear infinite;
+  animation-delay: -8s;
+}
+
+.cloud-9 {
+  width: 48px;
+  top: 44%;
+  opacity: 0.76;
+  animation: drift-left 14.5s linear infinite;
+  animation-delay: -5s;
+}
+
+.cloud-10 {
+  width: 28px;
+  top: 51%;
+  opacity: 0.68;
+  animation: drift-left 11s linear infinite;
+  animation-delay: -10s;
+}
+
+@keyframes drift-left {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-540px);
+  }
 }
 
 .cloud {
@@ -477,9 +572,9 @@ body {
 }
 
 .photo-frame {
-  width: 142px;
-  height: 184px;
-  border-radius: 999px;
+  width: 138px;
+  height: 186px;
+  border-radius: 50% / 19%;
   overflow: hidden;
   background: #ffffff;
   display: flex;
