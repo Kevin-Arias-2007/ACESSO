@@ -24,73 +24,103 @@
           <svg class="banner-svg" viewBox="0 0 430 132" preserveAspectRatio="xMidYMax slice">
             <defs>
               <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#f7f8fe" />
-                <stop offset="100%" stop-color="#eceffc" />
+                <stop offset="0%" stop-color="#f8f9ff" />
+                <stop offset="100%" stop-color="#eef1fd" />
               </linearGradient>
             </defs>
             <rect width="430" height="132" fill="url(#skyGrad)" />
 
-            <!-- Nubes suaves -->
-            <path d="M175 28 H215 C218 28 219 25 217 23 C215 21 212 21 210 22 C209 16 203 12 196 12 C190 12 185 16 183 20 C179 19 173 23 175 28 Z" fill="#e2e6fa" />
-            <path d="M248 48 H282 C284 48 285 45 283 43 C281 42 279 42 277 43 C276 38 271 35 266 35 C261 35 257 38 256 42 C252 41 247 44 248 48 Z" fill="#e2e6fa" />
+            <!-- Nubes suaves altas -->
+            <path d="M172 24 H206 C209 24 210 21 208 19 C206 18 204 18 202 19 C201 14 196 10 190 10 C185 10 180 13 179 17 C175 16 170 20 172 24 Z" fill="#e4e8fc" />
+            <path d="M250 40 H278 C280 40 281 38 279 36 C277 35 275 35 274 36 C273 32 269 29 264 29 C260 29 256 32 255 35 C252 34 248 37 250 40 Z" fill="#e4e8fc" />
 
             <!-- Silueta ciudad de fondo -->
-            <g fill="#e3e7fb">
-              <rect x="64" y="66" width="22" height="66" rx="2" />
-              <rect x="92" y="48" width="26" height="84" rx="2" />
-              <rect x="122" y="74" width="20" height="58" rx="2" />
-              <rect x="148" y="58" width="24" height="74" rx="2" />
-              <rect x="260" y="64" width="24" height="68" rx="2" />
-              <rect x="355" y="46" width="30" height="86" rx="2" />
-              <rect x="392" y="54" width="28" height="78" rx="2" />
+            <g fill="#e6eafd">
+              <rect x="0" y="64" width="22" height="68" />
+              <rect x="64" y="62" width="24" height="70" />
+              <rect x="92" y="48" width="26" height="84" />
+              <rect x="122" y="70" width="22" height="62" />
+              <rect x="148" y="54" width="26" height="78" />
+              <rect x="256" y="56" width="26" height="76" />
+              <rect x="352" y="44" width="28" height="88" />
+              <rect x="384" y="58" width="24" height="74" />
+              <rect x="410" y="50" width="20" height="82" />
             </g>
 
-            <!-- Árboles izquierda -->
+            <!-- Árboles izquierda (estilo fino de la referencia) -->
             <g>
               <!-- Árbol grande -->
-              <circle cx="42" cy="60" r="32" fill="#d3d9f8" opacity="0.9" />
-              <path d="M42 126 V52 M42 78 L27 65 M42 68 L56 57 M42 90 L53 81" stroke="#b6bff0" stroke-width="2.2" stroke-linecap="round" fill="none" />
-              <!-- Árbol pequeño -->
-              <circle cx="84" cy="86" r="16" fill="#dce1fa" />
-              <path d="M84 126 V80 M84 92 L76 86 M84 88 L91 83" stroke="#bcc5f2" stroke-width="1.6" stroke-linecap="round" fill="none" />
-              <!-- Arbusto izquierdo -->
-              <path d="M28 126 L36 116 M42 126 L42 114 M48 126 L55 118" stroke="#b3bcf0" stroke-width="2" stroke-linecap="round" />
+              <circle cx="42" cy="58" r="32" fill="#d8def9" opacity="0.92" />
+              <path d="M42 126 V46 M42 74 L26 60 M42 64 L57 52 M42 84 L54 74 M34 67 L34 57 M49 59 L50 49 M42 54 L36 46" stroke="#b3bdf0" stroke-width="1.8" stroke-linecap="round" fill="none" />
+              <path d="M31 126 L26 118 M35 126 L33 116 M47 126 L51 119 M50 126 L55 122" stroke="#b3bdf0" stroke-width="1.6" stroke-linecap="round" />
+
+              <!-- Árbol delgado intermedio -->
+              <circle cx="83" cy="89" r="11" fill="#e1e6fb" />
+              <path d="M83 126 V85 M83 94 L78 90 M83 91 L87 88" stroke="#c3cbf4" stroke-width="1.3" stroke-linecap="round" fill="none" />
+
+              <!-- Árbol mediano junto al perfil -->
+              <circle cx="128" cy="76" r="18" fill="#dbe1fa" />
+              <path d="M128 126 V69 M128 84 L120 77 M128 79 L136 73 M128 90 L134 86" stroke="#b8c2f2" stroke-width="1.5" stroke-linecap="round" fill="none" />
+              <path d="M121 126 L118 120 M133 126 L136 121" stroke="#b8c2f2" stroke-width="1.4" stroke-linecap="round" />
             </g>
 
-            <!-- Edificio universidad derecha -->
+            <!-- Campus UPC derecha -->
             <g>
-              <!-- Cuerpo central / torre -->
-              <rect x="284" y="42" width="66" height="84" fill="#d0d6f7" />
-              <!-- Techo y frontón con emblema -->
-              <path d="M279 44 H355 L349 36 H285 Z" fill="#bec7f4" />
-              <circle cx="317" cy="36" r="10" fill="#bec7f4" />
-              <path d="M317 31 C314 35 314 39 317 41 C320 39 320 35 317 31 Z" fill="#ffffff" />
-              <!-- Columnas y ventanas superiores -->
-              <rect x="292" y="49" width="11" height="22" rx="1.5" fill="#f3f5fe" />
-              <rect x="307" y="49" width="20" height="22" rx="1.5" fill="#f3f5fe" />
-              <rect x="331" y="49" width="11" height="22" rx="1.5" fill="#f3f5fe" />
-              <!-- Franja divisoria -->
-              <rect x="281" y="75" width="72" height="5" fill="#bec7f4" />
-              <!-- Ventanas inferiores / entrada -->
-              <rect x="297" y="87" width="8" height="26" rx="1" fill="#ffffff" />
-              <rect x="309" y="87" width="8" height="26" rx="1" fill="#ffffff" />
-              <rect x="321" y="87" width="8" height="26" rx="1" fill="#ffffff" />
-              <rect x="333" y="87" width="8" height="26" rx="1" fill="#ffffff" />
+              <!-- Bloque central principal -->
+              <rect x="287" y="40" width="64" height="86" fill="#d2d8f8" />
+              <!-- Techo inclinado / frontón -->
+              <path d="M282 41 L319 30 L356 41 L354 45 L319 35 L284 45 Z" fill="#b7c1f2" />
+              <rect x="284" y="41" width="70" height="4" fill="#c2cbf4" />
 
-              <!-- Ala derecha -->
-              <rect x="350" y="68" width="80" height="58" fill="#d6dcf9" />
-              <rect x="350" y="68" width="80" height="5" fill="#c1c9f4" />
-              <!-- Ventanas ala derecha -->
-              <rect x="360" y="81" width="10" height="20" rx="1" fill="#f5f7ff" />
-              <rect x="373" y="81" width="10" height="20" rx="1" fill="#f5f7ff" />
-              <rect x="394" y="81" width="10" height="20" rx="1" fill="#f5f7ff" />
-              <rect x="407" y="81" width="10" height="20" rx="1" fill="#f5f7ff" />
-              <!-- Línea de base -->
-              <rect x="355" y="106" width="70" height="3" fill="#bec7f4" />
+              <!-- Medallón circular con el logo de la flama UPC -->
+              <circle cx="319" cy="31" r="10.5" fill="#b4bef1" stroke="#e9edfe" stroke-width="1.2" />
+              <path d="M319 23.2 C316.9 26 316.7 28.8 318.4 31 C317.3 29.8 316.3 28 316.6 26.1 C314.5 27.9 313.9 31.4 315.9 33.8 C317.5 35.7 320.7 35.9 322.5 34 C324.4 32 324 28.6 321.9 26.5 C322.3 28.6 321.2 30.1 320 30.7 C321 28.5 320.8 25.5 319 23.2 Z" fill="#ffffff" />
+              <path d="M319 33.9 C317.9 33 317.9 31.5 319 30.1 C320.1 31.5 320.1 33 319 33.9 Z" fill="#b4bef1" />
 
-              <!-- Arbustos derecha -->
-              <path d="M326 126 C326 118 334 114 340 120 C344 113 354 116 354 126 Z" fill="#b7c0f1" />
-              <path d="M394 126 C394 121 400 118 405 122 C408 118 415 120 415 126 Z" fill="#c1c9f4" />
+              <!-- Fachada superior acristalada con grilla de ventanas -->
+              <rect x="293" y="46" width="52" height="33" fill="#f7f8ff" />
+              <g stroke="#cfd6f7" stroke-width="1.4">
+                <line x1="306" y1="46" x2="306" y2="79" />
+                <line x1="319" y1="46" x2="319" y2="79" />
+                <line x1="332" y1="46" x2="332" y2="79" />
+                <line x1="293" y1="57" x2="345" y2="57" />
+                <line x1="293" y1="68" x2="345" y2="68" />
+              </g>
+              <!-- Pilastras laterales superiores -->
+              <rect x="288" y="45" width="5" height="35" fill="#c6cef5" />
+              <rect x="345" y="45" width="5" height="35" fill="#c6cef5" />
+
+              <!-- Cornisa divisoria entre pisos -->
+              <path d="M283 80 Q319 75 355 80 V85 H283 Z" fill="#bcc5f3" />
+
+              <!-- Planta baja / pórtico con 3 paños de vidrio -->
+              <rect x="287" y="85" width="64" height="41" fill="#c5cdf5" />
+              <rect x="303" y="92" width="32" height="34" fill="#f6f8ff" />
+              <rect x="306" y="96" width="7" height="27" rx="0.8" fill="#b9c3f2" />
+              <rect x="315.5" y="96" width="7" height="27" rx="0.8" fill="#b9c3f2" />
+              <rect x="325" y="96" width="7" height="27" rx="0.8" fill="#b9c3f2" />
+              <line x1="305" y1="115" x2="333" y2="115" stroke="#f6f8ff" stroke-width="1.3" />
+              <!-- Base de columnas del pórtico -->
+              <rect x="285" y="121" width="17" height="5" fill="#b4bef1" />
+              <rect x="336" y="121" width="17" height="5" fill="#b4bef1" />
+
+              <!-- Ala derecha del campus -->
+              <rect x="351" y="75" width="79" height="51" fill="#d9dff9" />
+              <rect x="351" y="75" width="79" height="5" fill="#bcc5f3" />
+              <!-- Dos pares de ventanas con corte horizontal blanco -->
+              <rect x="364" y="86" width="10" height="22" rx="0.8" fill="#b8c2f2" />
+              <rect x="377" y="86" width="10" height="22" rx="0.8" fill="#b8c2f2" />
+              <rect x="397" y="86" width="10" height="22" rx="0.8" fill="#b8c2f2" />
+              <rect x="410" y="86" width="10" height="22" rx="0.8" fill="#b8c2f2" />
+              <line x1="363" y1="103" x2="388" y2="103" stroke="#f5f7ff" stroke-width="1.8" />
+              <line x1="396" y1="103" x2="421" y2="103" stroke="#f5f7ff" stroke-width="1.8" />
+              <rect x="351" y="114" width="79" height="3.5" fill="#c7cff6" />
+
+              <!-- Arbustos frondosos abajo a la derecha -->
+              <g stroke="#b2bcf0" stroke-width="1.8" stroke-linecap="round" fill="none">
+                <path d="M342 128 L330 123 M342 128 L333 118 M342 128 L339 115 M342 128 L345 115 M342 128 L351 118 M342 128 L355 123" />
+                <path d="M399 124 L393 121 M399 124 L397 118 M399 124 L403 118 M399 124 L406 121" stroke-width="1.5" />
+              </g>
             </g>
           </svg>
         </div>
@@ -217,24 +247,16 @@
       <main class="tiu-stage">
         <!-- Nubes animadas de derecha a izquierda -->
         <div class="clouds-layer" aria-hidden="true">
-          <svg class="cloud cloud-1" viewBox="0 0 120 55">
-            <path d="M10 48 H110 C115 48 118 44 116 39 C114 34 109 32 104 33 C103 20 91 10 77 10 C67 10 58 15 53 23 C49 20 44 19 39 20 C30 21 24 28 24 36 C16 35 8 40 10 48 Z" />
-          </svg>
-          <svg class="cloud cloud-2" viewBox="0 0 120 55">
-            <path d="M10 48 H110 C115 48 118 44 116 39 C114 34 109 32 104 33 C103 20 91 10 77 10 C67 10 58 15 53 23 C49 20 44 19 39 20 C30 21 24 28 24 36 C16 35 8 40 10 48 Z" />
-          </svg>
-          <svg class="cloud cloud-3" viewBox="0 0 120 55">
-            <path d="M10 48 H110 C115 48 118 44 116 39 C114 34 109 32 104 33 C103 20 91 10 77 10 C67 10 58 15 53 23 C49 20 44 19 39 20 C30 21 24 28 24 36 C16 35 8 40 10 48 Z" />
-          </svg>
-          <svg class="cloud cloud-4" viewBox="0 0 120 55">
-            <path d="M10 48 H110 C115 48 118 44 116 39 C114 34 109 32 104 33 C103 20 91 10 77 10 C67 10 58 15 53 23 C49 20 44 19 39 20 C30 21 24 28 24 36 C16 35 8 40 10 48 Z" />
-          </svg>
-          <svg class="cloud cloud-5" viewBox="0 0 120 55">
-            <path d="M10 48 H110 C115 48 118 44 116 39 C114 34 109 32 104 33 C103 20 91 10 77 10 C67 10 58 15 53 23 C49 20 44 19 39 20 C30 21 24 28 24 36 C16 35 8 40 10 48 Z" />
-          </svg>
-          <svg class="cloud cloud-6" viewBox="0 0 120 55">
-            <path d="M10 48 H110 C115 48 118 44 116 39 C114 34 109 32 104 33 C103 20 91 10 77 10 C67 10 58 15 53 23 C49 20 44 19 39 20 C30 21 24 28 24 36 C16 35 8 40 10 48 Z" />
-          </svg>
+          <svg class="cloud cloud-1" viewBox="0 0 120 55"><path d="M10 48 H110 C115 48 118 44 116 39 C114 34 109 32 104 33 C103 20 91 10 77 10 C67 10 58 15 53 23 C49 20 44 19 39 20 C30 21 24 28 24 36 C16 35 8 40 10 48 Z" /></svg>
+          <svg class="cloud cloud-2" viewBox="0 0 120 55"><path d="M10 48 H110 C115 48 118 44 116 39 C114 34 109 32 104 33 C103 20 91 10 77 10 C67 10 58 15 53 23 C49 20 44 19 39 20 C30 21 24 28 24 36 C16 35 8 40 10 48 Z" /></svg>
+          <svg class="cloud cloud-3" viewBox="0 0 120 55"><path d="M10 48 H110 C115 48 118 44 116 39 C114 34 109 32 104 33 C103 20 91 10 77 10 C67 10 58 15 53 23 C49 20 44 19 39 20 C30 21 24 28 24 36 C16 35 8 40 10 48 Z" /></svg>
+          <svg class="cloud cloud-4" viewBox="0 0 120 55"><path d="M10 48 H110 C115 48 118 44 116 39 C114 34 109 32 104 33 C103 20 91 10 77 10 C67 10 58 15 53 23 C49 20 44 19 39 20 C30 21 24 28 24 36 C16 35 8 40 10 48 Z" /></svg>
+          <svg class="cloud cloud-5" viewBox="0 0 120 55"><path d="M10 48 H110 C115 48 118 44 116 39 C114 34 109 32 104 33 C103 20 91 10 77 10 C67 10 58 15 53 23 C49 20 44 19 39 20 C30 21 24 28 24 36 C16 35 8 40 10 48 Z" /></svg>
+          <svg class="cloud cloud-6" viewBox="0 0 120 55"><path d="M10 48 H110 C115 48 118 44 116 39 C114 34 109 32 104 33 C103 20 91 10 77 10 C67 10 58 15 53 23 C49 20 44 19 39 20 C30 21 24 28 24 36 C16 35 8 40 10 48 Z" /></svg>
+          <svg class="cloud cloud-7" viewBox="0 0 120 55"><path d="M10 48 H110 C115 48 118 44 116 39 C114 34 109 32 104 33 C103 20 91 10 77 10 C67 10 58 15 53 23 C49 20 44 19 39 20 C30 21 24 28 24 36 C16 35 8 40 10 48 Z" /></svg>
+          <svg class="cloud cloud-8" viewBox="0 0 120 55"><path d="M10 48 H110 C115 48 118 44 116 39 C114 34 109 32 104 33 C103 20 91 10 77 10 C67 10 58 15 53 23 C49 20 44 19 39 20 C30 21 24 28 24 36 C16 35 8 40 10 48 Z" /></svg>
+          <svg class="cloud cloud-9" viewBox="0 0 120 55"><path d="M10 48 H110 C115 48 118 44 116 39 C114 34 109 32 104 33 C103 20 91 10 77 10 C67 10 58 15 53 23 C49 20 44 19 39 20 C30 21 24 28 24 36 C16 35 8 40 10 48 Z" /></svg>
+          <svg class="cloud cloud-10" viewBox="0 0 120 55"><path d="M10 48 H110 C115 48 118 44 116 39 C114 34 109 32 104 33 C103 20 91 10 77 10 C67 10 58 15 53 23 C49 20 44 19 39 20 C30 21 24 28 24 36 C16 35 8 40 10 48 Z" /></svg>
         </div>
 
         <!-- Reloj y fecha en tiempo real -->
