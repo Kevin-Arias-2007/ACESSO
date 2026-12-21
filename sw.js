@@ -1,4 +1,4 @@
-const CACHE_NAME = "tiu-virtual-v2";
+const CACHE_NAME = "tiu-virtual-v3";
 const ASSETS = [
   "./",
   "./index.html",
