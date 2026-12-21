@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta name="theme-color" content="#ffffff" />
+  <meta name="theme-color" content="#eef0fb" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
   <title>TIU Virtual</title>
@@ -16,108 +16,304 @@
 </head>
 <body>
   <div class="app-shell">
-    <!-- Barra superior -->
-    <header class="top-bar">
-      <button id="btn-config" class="back-btn" aria-label="Volver o configurar" title="Configurar datos">
-        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
-          <polyline points="15 18 9 12 15 6"></polyline>
-        </svg>
-      </button>
-      <h1 class="top-title">TIU VIRTUAL</h1>
-    </header>
+    <!-- ==================== VISTA 1: PERFIL (INICIAL) ==================== -->
+    <div id="view-perfil" class="view view-perfil">
+      <div class="perfil-scroll">
+        <!-- Banner ilustrado superior -->
+        <div class="perfil-banner" aria-hidden="true">
+          <svg class="banner-svg" viewBox="0 0 430 132" preserveAspectRatio="xMidYMax slice">
+            <defs>
+              <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#f7f8fe" />
+                <stop offset="100%" stop-color="#eceffc" />
+              </linearGradient>
+            </defs>
+            <rect width="430" height="132" fill="url(#skyGrad)" />
 
-    <!-- Escenario principal -->
-    <main class="tiu-stage">
-      <!-- Nubes animadas de fondo -->
-      <div class="clouds-layer" aria-hidden="true">
-        <svg class="cloud cloud-1" viewBox="0 0 120 55">
-          <path d="M10 48 H110 C115 48 118 44 116 39 C114 34 109 32 104 33 C103 20 91 10 77 10 C67 10 58 15 53 23 C49 20 44 19 39 20 C30 21 24 28 24 36 C16 35 8 40 10 48 Z" />
-        </svg>
-        <svg class="cloud cloud-2" viewBox="0 0 120 55">
-          <path d="M10 48 H110 C115 48 118 44 116 39 C114 34 109 32 104 33 C103 20 91 10 77 10 C67 10 58 15 53 23 C49 20 44 19 39 20 C30 21 24 28 24 36 C16 35 8 40 10 48 Z" />
-        </svg>
-        <svg class="cloud cloud-3" viewBox="0 0 120 55">
-          <path d="M10 48 H110 C115 48 118 44 116 39 C114 34 109 32 104 33 C103 20 91 10 77 10 C67 10 58 15 53 23 C49 20 44 19 39 20 C30 21 24 28 24 36 C16 35 8 40 10 48 Z" />
-        </svg>
-        <svg class="cloud cloud-4" viewBox="0 0 120 55">
-          <path d="M10 48 H110 C115 48 118 44 116 39 C114 34 109 32 104 33 C103 20 91 10 77 10 C67 10 58 15 53 23 C49 20 44 19 39 20 C30 21 24 28 24 36 C16 35 8 40 10 48 Z" />
-        </svg>
-        <svg class="cloud cloud-5" viewBox="0 0 120 55">
-          <path d="M10 48 H110 C115 48 118 44 116 39 C114 34 109 32 104 33 C103 20 91 10 77 10 C67 10 58 15 53 23 C49 20 44 19 39 20 C30 21 24 28 24 36 C16 35 8 40 10 48 Z" />
-        </svg>
-        <svg class="cloud cloud-6" viewBox="0 0 120 55">
-          <path d="M10 48 H110 C115 48 118 44 116 39 C114 34 109 32 104 33 C103 20 91 10 77 10 C67 10 58 15 53 23 C49 20 44 19 39 20 C30 21 24 28 24 36 C16 35 8 40 10 48 Z" />
-        </svg>
+            <!-- Nubes suaves -->
+            <path d="M175 28 H215 C218 28 219 25 217 23 C215 21 212 21 210 22 C209 16 203 12 196 12 C190 12 185 16 183 20 C179 19 173 23 175 28 Z" fill="#e2e6fa" />
+            <path d="M248 48 H282 C284 48 285 45 283 43 C281 42 279 42 277 43 C276 38 271 35 266 35 C261 35 257 38 256 42 C252 41 247 44 248 48 Z" fill="#e2e6fa" />
+
+            <!-- Silueta ciudad de fondo -->
+            <g fill="#e3e7fb">
+              <rect x="64" y="66" width="22" height="66" rx="2" />
+              <rect x="92" y="48" width="26" height="84" rx="2" />
+              <rect x="122" y="74" width="20" height="58" rx="2" />
+              <rect x="148" y="58" width="24" height="74" rx="2" />
+              <rect x="260" y="64" width="24" height="68" rx="2" />
+              <rect x="355" y="46" width="30" height="86" rx="2" />
+              <rect x="392" y="54" width="28" height="78" rx="2" />
+            </g>
+
+            <!-- Árboles izquierda -->
+            <g>
+              <!-- Árbol grande -->
+              <circle cx="42" cy="60" r="32" fill="#d3d9f8" opacity="0.9" />
+              <path d="M42 126 V52 M42 78 L27 65 M42 68 L56 57 M42 90 L53 81" stroke="#b6bff0" stroke-width="2.2" stroke-linecap="round" fill="none" />
+              <!-- Árbol pequeño -->
+              <circle cx="84" cy="86" r="16" fill="#dce1fa" />
+              <path d="M84 126 V80 M84 92 L76 86 M84 88 L91 83" stroke="#bcc5f2" stroke-width="1.6" stroke-linecap="round" fill="none" />
+              <!-- Arbusto izquierdo -->
+              <path d="M28 126 L36 116 M42 126 L42 114 M48 126 L55 118" stroke="#b3bcf0" stroke-width="2" stroke-linecap="round" />
+            </g>
+
+            <!-- Edificio universidad derecha -->
+            <g>
+              <!-- Cuerpo central / torre -->
+              <rect x="284" y="42" width="66" height="84" fill="#d0d6f7" />
+              <!-- Techo y frontón con emblema -->
+              <path d="M279 44 H355 L349 36 H285 Z" fill="#bec7f4" />
+              <circle cx="317" cy="36" r="10" fill="#bec7f4" />
+              <path d="M317 31 C314 35 314 39 317 41 C320 39 320 35 317 31 Z" fill="#ffffff" />
+              <!-- Columnas y ventanas superiores -->
+              <rect x="292" y="49" width="11" height="22" rx="1.5" fill="#f3f5fe" />
+              <rect x="307" y="49" width="20" height="22" rx="1.5" fill="#f3f5fe" />
+              <rect x="331" y="49" width="11" height="22" rx="1.5" fill="#f3f5fe" />
+              <!-- Franja divisoria -->
+              <rect x="281" y="75" width="72" height="5" fill="#bec7f4" />
+              <!-- Ventanas inferiores / entrada -->
+              <rect x="297" y="87" width="8" height="26" rx="1" fill="#ffffff" />
+              <rect x="309" y="87" width="8" height="26" rx="1" fill="#ffffff" />
+              <rect x="321" y="87" width="8" height="26" rx="1" fill="#ffffff" />
+              <rect x="333" y="87" width="8" height="26" rx="1" fill="#ffffff" />
+
+              <!-- Ala derecha -->
+              <rect x="350" y="68" width="80" height="58" fill="#d6dcf9" />
+              <rect x="350" y="68" width="80" height="5" fill="#c1c9f4" />
+              <!-- Ventanas ala derecha -->
+              <rect x="360" y="81" width="10" height="20" rx="1" fill="#f5f7ff" />
+              <rect x="373" y="81" width="10" height="20" rx="1" fill="#f5f7ff" />
+              <rect x="394" y="81" width="10" height="20" rx="1" fill="#f5f7ff" />
+              <rect x="407" y="81" width="10" height="20" rx="1" fill="#f5f7ff" />
+              <!-- Línea de base -->
+              <rect x="355" y="106" width="70" height="3" fill="#bec7f4" />
+
+              <!-- Arbustos derecha -->
+              <path d="M326 126 C326 118 334 114 340 120 C344 113 354 116 354 126 Z" fill="#b7c0f1" />
+              <path d="M394 126 C394 121 400 118 405 122 C408 118 415 120 415 126 Z" fill="#c1c9f4" />
+            </g>
+          </svg>
+        </div>
+
+        <!-- Contenido de Perfil -->
+        <div class="perfil-body">
+          <div class="perfil-avatar-wrap">
+            <img id="perfil-photo" src="foto.jpg" alt="Foto de perfil" />
+          </div>
+
+          <h1 id="perfil-name" class="perfil-name">KEVIN ADRIAN A*** R***</h1>
+          <p id="perfil-career" class="perfil-career">ING. SISTEMAS DE INFORMACIÓN</p>
+
+          <div class="campus-row perfil-campus-row">
+            <svg class="pin-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+              <line x1="12" y1="12" x2="12" y2="22" stroke="#52525b" stroke-width="2" stroke-linecap="round" />
+              <circle cx="12" cy="8.5" r="5" fill="#d91e23" />
+              <circle cx="10.5" cy="7" r="1.4" fill="#ff9b9e" opacity="0.7" />
+            </svg>
+            <span id="perfil-campus" class="campus-text">Campus San Isidro</span>
+          </div>
+
+          <!-- Cajita de correo institucional -->
+          <div class="email-pill">
+            <span id="perfil-email" class="email-text">U202512908@upc.edu.pe</span>
+            <button id="btn-copy-email" class="copy-email-btn" type="button" aria-label="Copiar correo">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none">
+                <rect x="6" y="4" width="13" height="16" rx="2" fill="#d91e23" />
+                <line x1="9" y1="9" x2="16" y2="9" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" />
+                <line x1="9" y1="12.5" x2="16" y2="12.5" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" />
+                <line x1="9" y1="16" x2="13.5" y2="16" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" />
+              </svg>
+            </button>
+          </div>
+
+          <!-- Código e ID Banner -->
+          <div class="perfil-codes">
+            <p>Código de alumno: <strong id="perfil-code">202512908</strong></p>
+            <p>ID Banner: <strong id="perfil-banner">N04713978</strong></p>
+          </div>
+
+          <hr class="perfil-divider" />
+
+          <!-- Botón tarjeta TIU VIRTUAL -->
+          <button id="btn-open-tiu" class="tiu-entry-card" type="button">
+            <span class="tiu-entry-left">
+              <svg class="tiu-card-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="4" y="2.5" width="16" height="19" rx="2.5" />
+                <circle cx="12" cy="9.5" r="2.6" />
+                <path d="M7.5 17.5 C8.2 14.8 10 13.8 12 13.8 C14 13.8 15.8 14.8 16.5 17.5" />
+                <line x1="9" y1="19" x2="15" y2="19" stroke-width="1.5" />
+              </svg>
+              <span class="tiu-entry-label">TIU VIRTUAL</span>
+            </span>
+            <svg class="tiu-chevron" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="9 18 15 12 9 6" />
+            </svg>
+          </button>
+
+          <!-- Aviso legal -->
+          <p class="legal-text">
+            Revisa los <span class="legal-link">Términos y condiciones</span>,
+            <span class="legal-link">Política de privacidad</span> y el
+            <span class="legal-link">Portal PDP y Derechos ARCO</span> de la aplicación.
+          </p>
+
+          <!-- Botón Cerrar Sesión (decorativo) -->
+          <button type="button" class="logout-btn">Cerrar Sesión</button>
+        </div>
       </div>
 
-      <!-- Reloj y fecha en tiempo real -->
-      <section class="clock-section">
-        <div class="clock-badge">
-          <span id="clock-time">00:00:00</span>
-        </div>
-        <p id="clock-date" class="clock-date">Viernes, 18 Dic 2026</p>
-      </section>
-
-      <!-- Foto en óvalo -->
-      <section class="photo-section">
-        <div class="photo-frame">
-          <img id="student-photo" src="foto.jpg" alt="Foto del estudiante" />
-        </div>
-      </section>
-
-      <!-- Tarjeta de identificación -->
-      <section class="id-card">
-        <h2 class="student-name">
-          <span id="display-name-line1">KEVIN ADRIAN A***</span>
-          <span id="display-name-line2">R***</span>
-        </h2>
-
-        <div class="field-group">
-          <span class="field-label">Código de alumno:</span>
-          <strong id="display-code" class="field-value">202512908</strong>
-        </div>
-
-        <div class="field-group">
-          <span class="field-label">ID Banner:</span>
-          <strong id="display-banner" class="field-value">N04713978</strong>
-        </div>
-
-        <p id="display-career" class="career-text">ING. SISTEMAS DE INFORMACIÓN</p>
-
-        <div class="campus-row">
-          <svg class="pin-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
-            <line x1="12" y1="12" x2="12" y2="22" stroke="#52525b" stroke-width="2" stroke-linecap="round" />
-            <circle cx="12" cy="8.5" r="5" fill="#c62026" />
-            <circle cx="10.5" cy="7" r="1.4" fill="#ff9b9e" opacity="0.7" />
+      <!-- Barra de navegación inferior -->
+      <nav class="bottom-nav" aria-label="Navegación principal">
+        <button type="button" class="nav-item nav-disabled" aria-disabled="true">
+          <svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 10.5 L12 3 L21 10.5" />
+            <path d="M5 9.5 V20 H19 V9.5" />
+            <path d="M9.5 20 V14 H14.5 V20" />
           </svg>
-          <span id="display-campus" class="campus-text">Campus San Isidro</span>
+          <span>Inicio</span>
+        </button>
+
+        <button type="button" class="nav-item nav-disabled" aria-disabled="true">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="12 4 2 9 12 14 22 9 12 4" />
+            <path d="M6 11.2 V16.2 C6 18 9 19.5 12 19.5 C15 19.5 18 18 18 16.2 V11.2" />
+            <line x1="22" y1="9" x2="22" y2="15" />
+          </svg>
+          <span>Académico</span>
+        </button>
+
+        <button type="button" class="nav-item nav-disabled" aria-disabled="true">
+          <svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 5.5 C4 4.4 4.9 3.5 6 3.5 H18 C19.1 3.5 20 4.4 20 5.5 V14.5 C20 15.6 19.1 16.5 18 16.5 H9 L5 20 V16.5 H6 C4.9 16.5 4 15.6 4 14.5 Z" />
+            <circle cx="9" cy="10" r="1" fill="currentColor" stroke="none" />
+            <circle cx="12" cy="10" r="1" fill="currentColor" stroke="none" />
+            <circle cx="15" cy="10" r="1" fill="currentColor" stroke="none" />
+          </svg>
+          <span>Ayuda</span>
+        </button>
+
+        <!-- Botón oculto de configuración -->
+        <button id="tab-perfil" type="button" class="nav-item active" aria-label="Perfil y configuración">
+          <svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="8" r="4" />
+            <path d="M5 20 C5.5 16 8.2 14 12 14 C15.8 14 18.5 16 19 20" />
+          </svg>
+          <span>Perfil</span>
+        </button>
+      </nav>
+    </div>
+
+    <!-- ==================== VISTA 2: TIU VIRTUAL ==================== -->
+    <div id="view-tiu" class="view view-tiu" aria-hidden="true">
+      <header class="top-bar">
+        <button id="btn-back-tiu" class="back-btn" type="button" aria-label="Volver a Perfil">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+        </button>
+        <h2 class="top-title">TIU VIRTUAL</h2>
+      </header>
+
+      <main class="tiu-stage">
+        <!-- Nubes animadas de derecha a izquierda -->
+        <div class="clouds-layer" aria-hidden="true">
+          <svg class="cloud cloud-1" viewBox="0 0 120 55">
+            <path d="M10 48 H110 C115 48 118 44 116 39 C114 34 109 32 104 33 C103 20 91 10 77 10 C67 10 58 15 53 23 C49 20 44 19 39 20 C30 21 24 28 24 36 C16 35 8 40 10 48 Z" />
+          </svg>
+          <svg class="cloud cloud-2" viewBox="0 0 120 55">
+            <path d="M10 48 H110 C115 48 118 44 116 39 C114 34 109 32 104 33 C103 20 91 10 77 10 C67 10 58 15 53 23 C49 20 44 19 39 20 C30 21 24 28 24 36 C16 35 8 40 10 48 Z" />
+          </svg>
+          <svg class="cloud cloud-3" viewBox="0 0 120 55">
+            <path d="M10 48 H110 C115 48 118 44 116 39 C114 34 109 32 104 33 C103 20 91 10 77 10 C67 10 58 15 53 23 C49 20 44 19 39 20 C30 21 24 28 24 36 C16 35 8 40 10 48 Z" />
+          </svg>
+          <svg class="cloud cloud-4" viewBox="0 0 120 55">
+            <path d="M10 48 H110 C115 48 118 44 116 39 C114 34 109 32 104 33 C103 20 91 10 77 10 C67 10 58 15 53 23 C49 20 44 19 39 20 C30 21 24 28 24 36 C16 35 8 40 10 48 Z" />
+          </svg>
+          <svg class="cloud cloud-5" viewBox="0 0 120 55">
+            <path d="M10 48 H110 C115 48 118 44 116 39 C114 34 109 32 104 33 C103 20 91 10 77 10 C67 10 58 15 53 23 C49 20 44 19 39 20 C30 21 24 28 24 36 C16 35 8 40 10 48 Z" />
+          </svg>
+          <svg class="cloud cloud-6" viewBox="0 0 120 55">
+            <path d="M10 48 H110 C115 48 118 44 116 39 C114 34 109 32 104 33 C103 20 91 10 77 10 C67 10 58 15 53 23 C49 20 44 19 39 20 C30 21 24 28 24 36 C16 35 8 40 10 48 Z" />
+          </svg>
         </div>
-      </section>
-    </main>
+
+        <!-- Reloj y fecha en tiempo real -->
+        <section class="clock-section">
+          <div class="clock-badge">
+            <span id="clock-time">00:00:00</span>
+          </div>
+          <p id="clock-date" class="clock-date">Lunes, 21 Dic 2026</p>
+        </section>
+
+        <!-- Foto vertical redondeada -->
+        <section class="photo-section">
+          <div class="photo-frame">
+            <img id="tiu-photo" src="foto.jpg" alt="Foto del estudiante" />
+          </div>
+        </section>
+
+        <!-- Tarjeta de identificación -->
+        <section class="id-card">
+          <h2 class="student-name">
+            <span id="tiu-name-line1">KEVIN ADRIAN A***</span>
+            <span id="tiu-name-line2">R***</span>
+          </h2>
+
+          <div class="field-group">
+            <span class="field-label">Código de alumno:</span>
+            <strong id="tiu-code" class="field-value">202512908</strong>
+          </div>
+
+          <div class="field-group">
+            <span class="field-label">ID Banner:</span>
+            <strong id="tiu-banner" class="field-value">N04713978</strong>
+          </div>
+
+          <p id="tiu-career" class="career-text">ING. SISTEMAS DE INFORMACIÓN</p>
+
+          <div class="campus-row">
+            <svg class="pin-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+              <line x1="12" y1="12" x2="12" y2="22" stroke="#52525b" stroke-width="2" stroke-linecap="round" />
+              <circle cx="12" cy="8.5" r="5" fill="#d91e23" />
+              <circle cx="10.5" cy="7" r="1.4" fill="#ff9b9e" opacity="0.7" />
+            </svg>
+            <span id="tiu-campus" class="campus-text">Campus San Isidro</span>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- Toast de confirmación -->
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
   </div>
 
-  <!-- Modal de configuración rápida -->
+  <!-- Modal de configuración rápida (se abre tocando "Perfil" abajo) -->
   <div id="config-modal" class="modal-backdrop" hidden>
     <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modal-title">
       <div class="modal-header">
-        <h3 id="modal-title">Configurar datos</h3>
-        <button id="btn-close-modal" class="close-btn" aria-label="Cerrar">&times;</button>
+        <h3 id="modal-title">Editar datos del perfil</h3>
+        <button id="btn-close-modal" class="close-btn" type="button" aria-label="Cerrar">&times;</button>
       </div>
 
       <form id="config-form" class="config-form">
         <label>
-          Nombre (Línea 1)
+          Nombre (Línea 1 en TIU)
           <input type="text" id="input-name1" required />
         </label>
 
         <label>
-          Apellido (Línea 2)
+          Apellido (Línea 2 en TIU)
           <input type="text" id="input-name2" />
         </label>
 
         <label>
           Código de alumno
           <input type="text" id="input-code" required />
+        </label>
+
+        <label>
+          Correo institucional (si lo dejas vacío se genera del código)
+          <input type="email" id="input-email" placeholder="U202512908@upc.edu.pe" />
         </label>
 
         <label>
@@ -136,8 +332,9 @@
         </label>
 
         <label>
-          Cambiar foto (desde tu galería)
+          Foto de perfil (se ajusta y optimiza automáticamente)
           <input type="file" id="input-photo" accept="image/*" />
+          <span id="photo-status" class="photo-status"></span>
         </label>
 
         <div class="modal-actions">
