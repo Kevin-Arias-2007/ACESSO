@@ -2,6 +2,7 @@
   --bg-top: #fafbff;
   --bg-bottom: #f1f3fc;
   --red-brand: #d91e23;
+  --red-outline: #c62026;
   --lavender-badge: #dcdbfa;
   --cloud-color: #c7cdf7;
   --text-dark: #18181b;
@@ -9,6 +10,8 @@
   --text-muted: #525968;
   --card-bg: #ffffff;
   --border-soft: #e6e8f0;
+  --pill-bg: #eceff4;
+  --link-blue: #2722b5;
 }
 
 * {
@@ -33,14 +36,290 @@ body {
   max-width: 430px;
   height: 100dvh;
   margin: 0 auto;
+  position: relative;
+  overflow: hidden;
+  background: #ffffff;
+}
+
+/* ==================== SISTEMA DE VISTAS ==================== */
+.view {
+  position: absolute;
+  inset: 0;
   display: flex;
   flex-direction: column;
-  background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
-  position: relative;
   overflow: hidden;
 }
 
-/* Header */
+.view-perfil {
+  background: #ffffff;
+  z-index: 1;
+}
+
+.view-tiu {
+  background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
+  z-index: 20;
+  transform: translateX(100%);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.view-tiu.is-open {
+  transform: translateX(0);
+}
+
+/* ==================== VISTA 1: PERFIL ==================== */
+.perfil-scroll {
+  flex: 1;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  display: flex;
+  flex-direction: column;
+}
+
+.perfil-banner {
+  width: 100%;
+  height: 132px;
+  flex-shrink: 0;
+  overflow: hidden;
+  background: #eceffc;
+}
+
+.banner-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.perfil-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 22px 24px;
+  text-align: center;
+}
+
+.perfil-avatar-wrap {
+  width: 112px;
+  height: 112px;
+  border-radius: 50%;
+  margin-top: -58px;
+  background: #ffffff;
+  border: 3px solid #ffffff;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(60, 70, 110, 0.1);
+  flex-shrink: 0;
+}
+
+#perfil-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+  display: block;
+}
+
+.perfil-name {
+  margin-top: 14px;
+  font-family: "Oswald", sans-serif;
+  font-size: 1.72rem;
+  font-weight: 500;
+  line-height: 1.15;
+  color: var(--red-brand);
+  letter-spacing: 0.015em;
+  text-transform: uppercase;
+}
+
+.perfil-career {
+  margin-top: 6px;
+  font-size: 1.03rem;
+  font-weight: 700;
+  color: var(--text-slate);
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+}
+
+.perfil-campus-row {
+  margin-top: 12px;
+}
+
+.email-pill {
+  margin-top: 14px;
+  background: var(--pill-bg);
+  border-radius: 10px;
+  padding: 9px 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  max-width: 100%;
+}
+
+.email-text {
+  font-size: 0.94rem;
+  font-weight: 500;
+  color: var(--text-slate);
+  word-break: break-all;
+}
+
+.copy-email-btn {
+  border: none;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 2px;
+  border-radius: 4px;
+}
+
+.copy-email-btn:active {
+  transform: scale(0.9);
+}
+
+.perfil-codes {
+  margin-top: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.94rem;
+  color: var(--text-muted);
+}
+
+.perfil-codes strong {
+  color: var(--text-slate);
+  font-weight: 700;
+}
+
+.perfil-divider {
+  width: 100%;
+  border: none;
+  border-top: 1px solid #e6e8f0;
+  margin: 22px 0 26px;
+}
+
+.tiu-entry-card {
+  width: 100%;
+  background: #ffffff;
+  border: 1px solid #f1f3f8;
+  border-radius: 14px;
+  padding: 18px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 5px 18px rgba(30, 41, 59, 0.09);
+  cursor: pointer;
+  transition: transform 0.14s ease, box-shadow 0.14s ease;
+}
+
+.tiu-entry-card:active {
+  transform: scale(0.985);
+  box-shadow: 0 2px 10px rgba(30, 41, 59, 0.07);
+}
+
+.tiu-entry-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.tiu-card-icon {
+  color: #18181b;
+  flex-shrink: 0;
+}
+
+.tiu-entry-label {
+  font-family: "Oswald", sans-serif;
+  font-size: 1.24rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: #111111;
+}
+
+.tiu-chevron {
+  color: var(--red-brand);
+  flex-shrink: 0;
+}
+
+.legal-text {
+  margin-top: 30px;
+  max-width: 330px;
+  font-size: 0.89rem;
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+
+.legal-link {
+  color: var(--link-blue);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.logout-btn {
+  margin-top: 24px;
+  width: 100%;
+  padding: 13px 20px;
+  border-radius: 999px;
+  border: 1.8px solid var(--red-outline);
+  background: #ffffff;
+  color: var(--red-outline);
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: default;
+}
+
+/* Barra inferior fija */
+.bottom-nav {
+  flex-shrink: 0;
+  background: #ffffff;
+  border-top: 1px solid #eceef4;
+  box-shadow: 0 -2px 12px rgba(15, 23, 42, 0.04);
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  z-index: 10;
+}
+
+.nav-item {
+  position: relative;
+  height: 62px;
+  border: none;
+  background: transparent;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  color: #18181b;
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.nav-disabled {
+  cursor: default;
+}
+
+.nav-item.active {
+  color: var(--red-brand);
+  font-weight: 600;
+}
+
+.nav-item.active::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 38px;
+  height: 4px;
+  border-radius: 0 0 999px 999px;
+  background: var(--red-brand);
+}
+
+/* ==================== VISTA 2: TIU VIRTUAL ==================== */
 .top-bar {
   height: 56px;
   flex-shrink: 0;
@@ -78,7 +357,6 @@ body {
   color: #111111;
 }
 
-/* Escenario principal */
 .tiu-stage {
   flex: 1;
   position: relative;
@@ -161,7 +439,6 @@ body {
   }
 }
 
-/* Reloj y fecha */
 .clock-section {
   position: relative;
   z-index: 2;
@@ -193,7 +470,6 @@ body {
   color: var(--text-muted);
 }
 
-/* Foto vertical redondeada sin sombra */
 .photo-section {
   position: relative;
   z-index: 2;
@@ -211,15 +487,14 @@ body {
   justify-content: center;
 }
 
-#student-photo {
+#tiu-photo {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center top;
+  object-position: center 20%;
   display: block;
 }
 
-/* Tarjeta inferior */
 .id-card {
   position: relative;
   z-index: 2;
@@ -291,7 +566,57 @@ body {
   flex-shrink: 0;
 }
 
-@media (max-height: 700px) {
+/* Toast flotante */
+.toast {
+  position: absolute;
+  bottom: 78px;
+  left: 50%;
+  transform: translateX(-50%) translateY(12px);
+  background: rgba(24, 24, 27, 0.9);
+  color: #ffffff;
+  font-size: 0.85rem;
+  font-weight: 500;
+  padding: 8px 16px;
+  border-radius: 999px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  z-index: 40;
+  white-space: nowrap;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* Ajustes para pantallas más compactas en altura */
+@media (max-height: 740px) {
+  .perfil-banner {
+    height: 112px;
+  }
+  .perfil-avatar-wrap {
+    width: 98px;
+    height: 98px;
+    margin-top: -50px;
+  }
+  .perfil-name {
+    font-size: 1.55rem;
+    margin-top: 10px;
+  }
+  .perfil-divider {
+    margin: 16px 0 18px;
+  }
+  .tiu-entry-card {
+    padding: 15px 18px;
+  }
+  .legal-text {
+    margin-top: 20px;
+  }
+  .logout-btn {
+    margin-top: 16px;
+    padding: 11px 18px;
+  }
   .tiu-stage {
     padding: 12px 16px 16px;
   }
@@ -314,7 +639,7 @@ body {
   }
 }
 
-/* Modal de configuración */
+/* ==================== MODAL DE CONFIGURACIÓN ==================== */
 .modal-backdrop {
   position: fixed;
   inset: 0;
@@ -338,7 +663,7 @@ body {
   background: #ffffff;
   border-radius: 16px;
   padding: 20px;
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.22);
 }
 
 .modal-header {
@@ -349,7 +674,7 @@ body {
 }
 
 .modal-header h3 {
-  font-size: 1.1rem;
+  font-size: 1.08rem;
   color: var(--text-dark);
 }
 
@@ -372,18 +697,26 @@ body {
   display: flex;
   flex-direction: column;
   gap: 4px;
-  font-size: 0.85rem;
+  font-size: 0.83rem;
   font-weight: 600;
   color: var(--text-slate);
 }
 
 .config-form input[type="text"],
+.config-form input[type="email"],
 .config-form input[type="file"] {
   padding: 9px 10px;
   border: 1px solid #cbd5e1;
   border-radius: 8px;
   font-size: 0.92rem;
   font-family: inherit;
+}
+
+.photo-status {
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: #16a34a;
+  min-height: 1em;
 }
 
 .modal-actions {
